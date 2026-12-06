@@ -1,7 +1,6 @@
 export const PRICE = 10;
 
-// TODO: atualizar dados reais da loja
-export const WHATSAPP_NUMBER = '5581999999999';
+export const WHATSAPP_NUMBER = '5581989994902';
 
 // TODO: atualizar dados reais da loja
 export const PIX_INFO = {
