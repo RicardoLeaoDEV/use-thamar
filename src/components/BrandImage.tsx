@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { STORE_BRAND } from '../config/store';
 
 interface BrandImageProps {
@@ -27,12 +27,22 @@ export function BrandImage({
   width = 600,
   height = 600,
 }: BrandImageProps) {
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const [hasError, setHasError] = useState(!src);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setHasError(!src);
-    setIsLoaded(false);
+    if (!src) {
+      setIsLoaded(false);
+      return;
+    }
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setIsLoaded(true);
+    } else {
+      setIsLoaded(false);
+    }
   }, [src]);
 
   if (hasError || !src) {
@@ -65,6 +75,7 @@ export function BrandImage({
         />
       )}
       <img
+        ref={imgRef}
         src={src}
         alt={alt}
         width={width}

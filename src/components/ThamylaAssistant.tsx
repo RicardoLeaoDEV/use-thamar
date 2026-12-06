@@ -165,7 +165,7 @@ export function ThamylaAssistant({
 
   return (
     <div
-      className={`fixed right-4 z-50 flex flex-col items-end md:right-6 ${bottomOffsetClass}`}
+      className={`fixed right-4 z-40 flex flex-col items-end md:right-6 ${bottomOffsetClass}`}
     >
       {/* Interactive Chat Panel */}
       <AnimatePresence>
@@ -451,13 +451,13 @@ export function ThamylaAssistant({
 
             <span
               aria-hidden="true"
-              className="absolute -bottom-1.5 right-9 h-3 w-3 rotate-45 border-r border-b border-gold/60 bg-surface sm:right-10"
+              className="absolute -bottom-1.5 right-4 h-3 w-3 rotate-45 border-r border-b border-gold/60 bg-surface sm:right-5"
             />
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Prominent Floating Avatar Button (2x size: 96px mobile / 104px desktop, always visible) */}
+      {/* Compact Floating Avatar Button (48px mobile / 56px desktop, always visible, below z-50 modals) */}
       <motion.button
         type="button"
         initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.88 }}
@@ -468,7 +468,7 @@ export function ThamylaAssistant({
           setIsOpen((prev) => !prev);
           window.setTimeout(() => inputRef.current?.focus(), 220);
         }}
-        className="group relative flex h-24 w-24 items-center justify-center rounded-full border-2 border-gold bg-surface shadow-[var(--shadow-sheet)] ring-[3px] ring-cream-light transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-cream-light active:scale-95 cursor-pointer md:h-[104px] md:w-[104px]"
+        className="group relative flex h-12 w-12 items-center justify-center rounded-full border-2 border-gold bg-surface shadow-lg ring-2 ring-cream-light transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:ring-offset-cream-light active:scale-95 cursor-pointer md:h-14 md:w-14"
         aria-label={
           isOpen
             ? 'Fechar assistente virtual Thamyla'
@@ -480,16 +480,16 @@ export function ThamylaAssistant({
           <img
             src={THAMYLA_AVATAR_URL}
             alt="Assistente virtual Thamyla"
-            width={104}
-            height={104}
+            width={56}
+            height={56}
             loading="lazy"
             decoding="async"
-            className="h-full w-full scale-120 object-cover object-top"
+            className="h-full w-full scale-115 object-cover object-top"
           />
         </div>
         <span
           aria-hidden="true"
-          className="absolute right-1 bottom-1 h-4 w-4 rounded-full border-2 border-surface bg-emerald-500 shadow-xs"
+          className="absolute right-0 bottom-0 h-3 w-3 rounded-full border-2 border-surface bg-emerald-500 shadow-xs"
         />
       </motion.button>
     </div>
