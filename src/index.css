@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  /* USE THAMAR Visual Identity Tokens */
+  --color-cream: #F3EDE4;
+  --color-cream-light: #FAF8F5;
+  --color-cream-soft: #EAE2D6;
+  --color-surface: #FFFDFA;
+  --color-border: #DFD5C5;
+  --color-olive: #154D3E;
+  --color-olive-hover: #0F3B2F;
+  --color-olive-muted: #4A635B;
+  --color-sage: #5E7D73;
+  --color-gold: #C5A880;
+  --color-gold-dark: #7A5D36;
+  --color-gold-soft: #F7F1E7;
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Shadows */
+  --shadow-card: 0 4px 20px rgba(21, 77, 62, 0.05);
+  --shadow-card-hover: 0 12px 30px rgba(21, 77, 62, 0.09);
+  --shadow-sheet: 0 18px 48px rgba(21, 77, 62, 0.16);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    background-color: var(--color-cream);
+    color: var(--color-olive);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-olive);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal rails on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
