@@ -17,7 +17,7 @@ export function Hero() {
     <section
       id="topo"
       aria-label={`Destaque principal ${STORE_BRAND.name}`}
-      className="relative flex min-h-[88svh] items-center justify-center overflow-hidden bg-cream-light pt-18 pb-10 sm:pt-20 sm:pb-12"
+      className="relative flex min-h-[88svh] items-center justify-center overflow-hidden bg-cream-light pt-16 pb-8 sm:pt-20 sm:pb-10"
     >
       {/* Responsive editorial flat-lay background: fundo1 (mobile) / fundo2 (desktop) */}
       <picture
@@ -57,7 +57,7 @@ export function Hero() {
           initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: 'easeOut' }}
-          className="mb-3 aspect-square h-44 w-44 rounded-full mix-blend-multiply sm:mb-4 sm:h-52 sm:w-52 md:h-56 md:w-56"
+          className="mb-2 aspect-square h-80 w-80 max-h-[82vw] max-w-[82vw] rounded-full mix-blend-multiply sm:mb-3 sm:h-96 sm:w-96 sm:max-h-none sm:max-w-none md:h-[420px] md:w-[420px] lg:h-[448px] lg:w-[448px]"
           style={{
             WebkitMaskImage:
               'radial-gradient(closest-side, #000 82%, rgba(0, 0, 0, 0.45) 92%, transparent 100%)',
@@ -68,8 +68,8 @@ export function Hero() {
           <img
             src={STORE_BRAND.heroEmblem}
             alt={`Emblema ${STORE_BRAND.name}`}
-            width={224}
-            height={224}
+            width={448}
+            height={448}
             draggable={false}
             decoding="async"
             className="h-full w-full rounded-full object-contain select-none"
@@ -87,7 +87,7 @@ export function Hero() {
           className="flex flex-col items-center"
         >
           {/* 2. Two-line Cormorant Garamond emerald headline */}
-          <h1 className="font-serif text-5xl leading-[1.05] font-semibold tracking-tight text-olive md:text-6xl">
+          <h1 className="font-serif text-5xl leading-[1.04] font-semibold tracking-tight text-olive md:text-6xl">
             Sua beleza,
             <br />
             sua essência.
@@ -97,7 +97,7 @@ export function Hero() {
           <button
             type="button"
             onClick={handleExploreClick}
-            className="group mt-6 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-olive/80 bg-cream-light/55 px-7 text-sm font-semibold text-olive backdrop-blur-xs transition-all duration-200 hover:border-olive hover:bg-olive hover:text-cream-light hover:shadow-[var(--shadow-card-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream-light active:scale-[0.98] cursor-pointer sm:mt-7"
+            className="group mt-5 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-olive/80 bg-cream-light/55 px-7 text-sm font-semibold text-olive backdrop-blur-xs transition-all duration-200 hover:border-olive hover:bg-olive hover:text-cream-light hover:shadow-[var(--shadow-card-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream-light active:scale-[0.98] cursor-pointer sm:mt-6"
           >
             <span>Explorar catálogo</span>
             <ArrowDown
@@ -107,7 +107,7 @@ export function Hero() {
           </button>
 
           {/* 4. Subtle single-price champagne seal below the CTA */}
-          <div className="mt-3.5 inline-flex items-center gap-2 rounded-xl border border-gold/45 bg-surface/65 px-5 py-2 text-sm font-medium text-gold-dark backdrop-blur-xs sm:mt-4">
+          <div className="mt-3 inline-flex items-center gap-2 rounded-xl border border-gold/45 bg-surface/65 px-5 py-2 text-sm font-medium text-gold-dark backdrop-blur-xs sm:mt-3.5">
             <Sparkles
               className="h-3.5 w-3.5 shrink-0 text-gold"
               strokeWidth={2}
